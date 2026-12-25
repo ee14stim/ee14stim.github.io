@@ -1,0 +1,10 @@
+ok for the EE14 project 
+I think we need a website that incorporates all of what we have
+what we need
+- schematic and parts for the EE14 8:1300 ohm transformer
+- link to the EE14 sound/pattern generator web app
+- page describing the EE14 Player and a link to the GitHub repository
+- page describing the EE14 filter that filters out low bass sounds  in mp3's so it doesn't fry the transformers (explain why) link to the GitHub repository
+- maybe some test mp3s
+- a link to the stim on Google Drive
+- how to download files from Soundcloud use a mp4 downloader, VLC mp4 to mp4, then run it through the EE14 filter
