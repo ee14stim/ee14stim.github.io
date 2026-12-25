@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EE14 Transformer Estim — Currently Winding Up</title>
+    <title>EE14 Estim — Currently Winding Up</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -73,7 +73,7 @@
     <!-- Header Navigation -->
     <header class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/70">
         <a href="#" class="flex items-center gap-3 group">
-            <!-- Minimalist SVG Transformer Symbol -->
+            <!-- Minimalist SVG Coil / Core Symbol -->
             <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center group-hover:border-copper-500/60 transition-colors">
                 <svg class="w-5 h-5 text-copper-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <!-- Left coil -->
@@ -86,7 +86,7 @@
                 </svg>
             </div>
             <span class="font-semibold tracking-tight text-slate-100 text-lg">
-                EE14 <span class="text-slate-400 font-normal">Transformer Estim</span>
+                EE14 <span class="text-slate-400 font-normal">Estim</span>
             </span>
         </a>
 
@@ -96,7 +96,7 @@
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-copper-500"></span>
             </span>
-            <span>v0.1 — In Development</span>
+            <span>v0.1 — Still Charging</span>
         </div>
     </header>
 
@@ -108,14 +108,14 @@
             
             <!-- Hero Schematic SVG Illustration -->
             <div class="mb-8 p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 shadow-xl core-glow">
-                <svg class="w-28 h-20 sm:w-36 sm:h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EE14 Ferrite Core Schematic">
+                <svg class="w-28 h-20 sm:w-36 sm:h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EE14 Core Schematic">
                     <!-- Outer E-Core Left -->
                     <path d="M24 16 H78 V32 H42 V44 H78 V56 H42 V68 H78 V84 H24 V16 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
                     <!-- Outer E-Core Right -->
                     <path d="M136 16 H82 V32 H118 V44 H82 V56 H118 V68 H82 V84 H136 V16 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
                     <!-- Bobbin Center Highlight -->
                     <rect x="64" y="34" width="32" height="32" rx="2" fill="#0f172a" stroke="#d97736" stroke-width="1.2" stroke-opacity="0.7"/>
-                    <!-- Copper Primary & Secondary Windings Representation -->
+                    <!-- Copper windings -->
                     <line x1="68" y1="36" x2="68" y2="64" stroke="#e89861" stroke-width="2.5" stroke-linecap="round"/>
                     <line x1="73" y1="36" x2="73" y2="64" stroke="#d97736" stroke-width="2.5" stroke-linecap="round"/>
                     <line x1="78" y1="36" x2="78" y2="64" stroke="#e89861" stroke-width="2.5" stroke-linecap="round"/>
@@ -132,13 +132,14 @@
             </div>
 
             <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-copper-400 mb-3">
-                Coming Soon — Pardon the Pun
+                Coming Soon — Current Affairs
             </p>
             <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
                 Currently <span class="text-transparent bg-clip-text bg-gradient-to-r from-copper-300 via-copper-400 to-amber-500">Winding Up…</span>
             </h1>
             <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mb-8">
-                A lightweight, web-based estimator and calculator for <span class="text-slate-200 font-medium">EE14 ferrite core</span> transformer design. Quickly dial in turns ratios, enameled wire sizing, window fill factors, and inductance estimates right in your browser.
+                A quiet little corner for people who appreciate the finer points of an <span class="text-slate-200 font-medium">EE14 ferrite core</span>.  
+                We’re putting the finishing turns on something useful — stay tuned.
             </p>
 
             <!-- Interactive Waitlist Form & Dev Progress -->
@@ -148,7 +149,7 @@
                     <input 
                         type="email" 
                         id="emailInput" 
-                        placeholder="engineer@example.com" 
+                        placeholder="your@email.com" 
                         required
                         class="flex-grow px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-copper-400 focus:ring-2 focus:ring-copper-500/20 transition-all"
                     >
@@ -160,14 +161,14 @@
                     </button>
                 </form>
 
-                <!-- Feedback Message Area (No alert() used) -->
+                <!-- Feedback Message Area -->
                 <div id="formFeedback" class="hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-mono text-left border transition-all"></div>
 
                 <!-- Development Status Progress Bar -->
                 <div class="mt-8 text-left bg-slate-900/60 border border-slate-800/80 rounded-xl p-4">
                     <div class="flex items-center justify-between text-xs font-mono mb-2">
                         <span class="text-slate-400">Build Progress</span>
-                        <span class="text-copper-300">60% <span class="text-slate-500">— Core Math Ready</span></span>
+                        <span class="text-copper-300">60% <span class="text-slate-500">— Core is warm</span></span>
                     </div>
                     <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                         <div class="h-full w-3/5 bg-gradient-to-r from-copper-600 via-copper-400 to-amber-300 rounded-full"></div>
@@ -176,17 +177,17 @@
             </div>
         </section>
 
-        <!-- Feature Preview Section (3 Compact Cards) -->
+        <!-- Feature Preview Section -->
         <section class="w-full mt-16 md:mt-24">
             <div class="flex items-center justify-between mb-6 px-1">
                 <h2 class="text-sm font-mono uppercase tracking-wider text-slate-400">
-                    // What's on the way
+                    // What’s on the way
                 </h2>
-                <span class="text-xs font-mono text-slate-500 hidden sm:inline">EE14 · Bobbin & Ferrite</span>
+                <span class="text-xs font-mono text-slate-500 hidden sm:inline">EE14 · Quiet & Careful</span>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Card 1: Core & Bobbin Specs -->
+                <!-- Card 1 -->
                 <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
                     <div>
                         <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
@@ -200,9 +201,9 @@
                                 <path d="M15 15h6"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Core & Bobbin Specs</h3>
+                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Core Geometry</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
-                            Built-in EE14 geometry presets including effective area, magnetic path length, and usable bobbin window area.
+                            Handy reference for the EE14 shape — dimensions, window area, and how the core likes to behave when things get interesting.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
@@ -212,7 +213,7 @@
                     </div>
                 </article>
 
-                <!-- Card 2: Winding & Turns Estimator -->
+                <!-- Card 2 -->
                 <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
                     <div>
                         <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
@@ -225,19 +226,19 @@
                                 <circle cx="11" cy="17" r="2" fill="#090e17"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Winding & Turns Estimator</h3>
+                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Winding Notes</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
-                            Calculate primary and secondary turns, AWG/SWG wire gauge recommendations, layers, and fill factor checks.
+                            Gentle guidance on turns, wire choices, and how much copper you can sensibly fit without overdoing it.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Np / Ns</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Turns</span>
                         <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">AWG</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Ku %</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Fill</span>
                     </div>
                 </article>
 
-                <!-- Card 3: Loss & Saturation Checks -->
+                <!-- Card 3 -->
                 <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
                     <div>
                         <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
@@ -247,15 +248,15 @@
                                 <path d="M3 5h18" stroke-opacity="0.4"/>
                             </svg>
                         </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Loss & Saturation Checks</h3>
+                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Comfort Checks</h3>
                         <p class="text-sm text-slate-400 leading-relaxed">
-                            Quick sanity checks for peak flux density against core saturation along with basic copper and core loss estimates.
+                            Quick sanity looks at limits, heat, and keeping things in a happy operating region. Safety first, always.
                         </p>
                     </div>
                     <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Bmax</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Pcu</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Pfe</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Limits</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Heat</span>
+                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Range</span>
                     </div>
                 </article>
             </div>
@@ -266,10 +267,10 @@
     <!-- Footer -->
     <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
         <p class="font-mono">
-            &copy; <span id="year">2026</span> EE14 Transformer Estim
+            &copy; <span id="year">2026</span> EE14 Estim
         </p>
         <p class="text-center sm:text-right">
-            Built for quick magnetics sanity checks. No flux given.
+            Built for careful exploration. No flux given.
         </p>
     </footer>
 
@@ -297,7 +298,7 @@
 
             // Show friendly confirmation state
             feedback.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-mono text-left border bg-emerald-950/50 border-emerald-800/70 text-emerald-300';
-            feedback.textContent = `> You're on the list! We'll ping ${email} once the coils are wound.`;
+            feedback.textContent = `> You're on the list. We'll ping ${email} when the coils are ready.`;
 
             // Clear input field
             emailInput.value = '';
