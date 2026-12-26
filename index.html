@@ -1,308 +1,624 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EE14 Estim — Currently Winding Up</title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        slatebg: '#090e17',
-                        cardbg: '#101827',
-                        copper: {
-                            300: '#f3b78b',
-                            400: '#e89861',
-                            500: '#d97736',
-                            600: '#b85d22',
-                        }
-                    }
-                }
-            }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Gentlemen's Relief Society — EE-14 Comfort-Tron 3000 (Now With Extra Stimulation)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            seafoam: {
+              DEFAULT: '#689689',
+              bright: '#76B5A0',
+              dark: '#4D7368'
+            },
+            cream: {
+              DEFAULT: '#F4ECD8',
+              dark: '#EFE5CE'
+            },
+            retrored: '#D94E34',
+            charcoal: '#242926'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Oswald', 'Impact', 'sans-serif']
+          }
         }
-    </script>
+      }
+    };
+  </script>
+  <style>
+    /* Subtle 1950s paper grain texture without external assets */
+    body {
+      background-color: #EFE5CE;
+      color: #242926;
+      background-image:
+        radial-gradient(rgba(36, 41, 38, 0.055) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(104, 150, 137, 0.08) 0.75px, #F4ECD8 0.75px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      overflow-x: hidden;
+    }
 
-    <!-- Custom Styles for Blueprint Grid & Subtle Animations -->
-    <style>
-        body {
-            background-color: #090e17;
-            color: #e2e8f0;
-            /* Faint schematic/blueprint grid background */
-            background-image: 
-                linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-                radial-gradient(circle at 50% 0%, rgba(217, 119, 54, 0.12), transparent 55%);
-            background-size: 32px 32px, 32px 32px, 100% 100%;
-            background-attachment: fixed;
-        }
+    /* Chrome & enamel surface accents */
+    .chrome-trim {
+      background: linear-gradient(135deg, #f3f5f6 0%, #aeb7bd 26%, #ffffff 50%, #8c969d 76%, #dce2e6 100%);
+      box-shadow: 0 6px 18px rgba(36, 41, 38, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
 
-        /* Subtle copper glow animation for the transformer core icon */
-        @keyframes pulseGlow {
-            0%, 100% { filter: drop-shadow(0 0 8px rgba(217, 119, 54, 0.25)); }
-            50% { filter: drop-shadow(0 0 18px rgba(232, 152, 97, 0.45)); }
-        }
-        .core-glow {
-            animation: pulseGlow 4s ease-in-out infinite;
-        }
+    .seafoam-panel {
+      background: linear-gradient(160deg, #76B5A0 0%, #689689 58%, #547d72 100%);
+    }
 
-        /* Subtle animated dash for schematic flux lines */
-        @keyframes fluxFlow {
-            to { stroke-dashoffset: -24; }
-        }
-        .flux-line {
-            stroke-dasharray: 4 4;
-            animation: fluxFlow 2.5s linear infinite;
-        }
-    </style>
+    /* Rotatable silver dial */
+    .dial-knob {
+      background:
+        conic-gradient(from 0deg, #b8c1c7, #f4f7f8, #8c969d, #eef2f4, #9aa4ab, #f4f7f8, #b8c1c7);
+      box-shadow:
+        0 8px 16px rgba(36, 41, 38, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 6px rgba(36, 41, 38, 0.35);
+      transition: transform 0.14s ease-out;
+    }
+
+    /* Clip-out coupon border */
+    .coupon-dashed {
+      border: 2.5px dashed #242926;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(104, 150, 137, 0.05),
+        rgba(104, 150, 137, 0.05) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+    }
+
+    /* Approval stamp */
+    .stamp-badge {
+      transform: rotate(-8deg) scale(0.92);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.2, 1.3, 0.4, 1), opacity 0.2s ease;
+    }
+    .stamp-badge.is-stamped {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-copper-500/30 selection:text-copper-300">
-
-    <!-- Header Navigation -->
-    <header class="w-full max-w-6xl mx-auto px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800/70">
-        <a href="#" class="flex items-center gap-3 group">
-            <!-- Minimalist SVG Coil / Core Symbol -->
-            <div class="w-9 h-9 rounded-lg bg-slate-900 border border-slate-700/80 flex items-center justify-center group-hover:border-copper-500/60 transition-colors">
-                <svg class="w-5 h-5 text-copper-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <!-- Left coil -->
-                    <path d="M5 4c2.5 0 2.5 4 0 4s2.5 4 0 4 2.5 4 0 4 2.5 4 0 4"/>
-                    <!-- Ferrite core bars -->
-                    <line x1="10.5" y1="3" x2="10.5" y2="21" class="text-slate-400" stroke="currentColor"/>
-                    <line x1="13.5" y1="3" x2="13.5" y2="21" class="text-slate-400" stroke="currentColor"/>
-                    <!-- Right coil -->
-                    <path d="M19 4c-2.5 0-2.5 4 0 4s-2.5 4 0 4-2.5 4 0 4-2.5 4 0 4"/>
-                </svg>
-            </div>
-            <span class="font-semibold tracking-tight text-slate-100 text-lg">
-                EE14 <span class="text-slate-400 font-normal">Estim</span>
-            </span>
-        </a>
-
-        <!-- Status Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900/90 border border-slate-700/70 text-xs font-mono text-copper-300 shadow-sm">
-            <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-copper-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-copper-500"></span>
-            </span>
-            <span>v0.1 — Still Charging</span>
+<body class="min-h-screen antialiased selection:bg-seafoam selection:text-cream">
+  <!-- 1. Single-Row Chrome-Trimmed Header -->
+  <header class="sticky top-0 z-30 chrome-trim border-b-2 border-charcoal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <!-- Inline SVG Winged Emblem -->
+        <svg viewBox="0 0 64 28" class="w-12 h-6 shrink-0 text-charcoal" aria-hidden="true">
+          <path fill="currentColor" d="M2 14 L22 7 L19 13 L27 12 L25 16 L17 17 L20 21 Z" />
+          <path fill="currentColor" d="M62 14 L42 7 L45 13 L37 12 L39 16 L47 17 L44 21 Z" />
+          <circle cx="32" cy="14" r="6" fill="#689689" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div class="truncate">
+          <span class="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-charcoal block leading-none">
+            The Gentlemen's Relief Society
+          </span>
+          <span class="text-[11px] font-medium text-charcoal/75 tracking-wide">
+            EE-14 Comfort-Tron 3000 Division • Electrical Excitement Incorporated
+          </span>
         </div>
-    </header>
+      </a>
 
-    <!-- Main Content -->
-    <main class="w-full max-w-6xl mx-auto px-6 py-12 md:py-20 flex-grow flex flex-col items-center">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <nav class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-charcoal">
+          <a href="#controls" class="hover:text-retrored transition-colors">Controls</a>
+          <a href="#features" class="hover:text-retrored transition-colors">Features</a>
+          <a href="#specs" class="hover:text-retrored transition-colors">Specs</a>
+          <a href="#membership" class="hover:text-retrored transition-colors">Access</a>
+          <a href="./downloads.html" class="hover:text-retrored transition-colors">Downloads</a>
+        </nav>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-cream border-2 border-charcoal px-3 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-retrored shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-retrored"></span>
+          Approved Seal
+        </span>
+      </div>
+    </div>
+  </header>
 
-        <!-- Hero Section -->
-        <section class="text-center max-w-3xl mx-auto flex flex-col items-center">
-            
-            <!-- Hero Schematic SVG Illustration -->
-            <div class="mb-8 p-4 rounded-2xl bg-slate-900/60 border border-slate-800/80 shadow-xl core-glow">
-                <svg class="w-28 h-20 sm:w-36 sm:h-24" viewBox="0 0 160 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="EE14 Core Schematic">
-                    <!-- Outer E-Core Left -->
-                    <path d="M24 16 H78 V32 H42 V44 H78 V56 H42 V68 H78 V84 H24 V16 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-                    <!-- Outer E-Core Right -->
-                    <path d="M136 16 H82 V32 H118 V44 H82 V56 H118 V68 H82 V84 H136 V16 Z" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
-                    <!-- Bobbin Center Highlight -->
-                    <rect x="64" y="34" width="32" height="32" rx="2" fill="#0f172a" stroke="#d97736" stroke-width="1.2" stroke-opacity="0.7"/>
-                    <!-- Copper windings -->
-                    <line x1="68" y1="36" x2="68" y2="64" stroke="#e89861" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="73" y1="36" x2="73" y2="64" stroke="#d97736" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="78" y1="36" x2="78" y2="64" stroke="#e89861" stroke-width="2.5" stroke-linecap="round"/>
-                    <line x1="87" y1="36" x2="87" y2="64" stroke="#f3b78b" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="92" y1="36" x2="92" y2="64" stroke="#d97736" stroke-width="2" stroke-linecap="round"/>
-                    <!-- Animated Magnetic Flux Path -->
-                    <rect x="33" y="24" width="94" height="52" rx="4" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.35" class="flux-line"/>
-                    <!-- Leads -->
-                    <line x1="68" y1="84" x2="68" y2="95" stroke="#e89861" stroke-width="1.5"/>
-                    <line x1="78" y1="84" x2="78" y2="95" stroke="#e89861" stroke-width="1.5"/>
-                    <line x1="87" y1="84" x2="87" y2="95" stroke="#f3b78b" stroke-width="1.5"/>
-                    <line x1="92" y1="84" x2="92" y2="95" stroke="#f3b78b" stroke-width="1.5"/>
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+    <!-- 2. Two-Column Hero Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Column: Copy, CTAs, Mode Toggle -->
+      <div class="lg:col-span-6 space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-md bg-seafoam/20 border border-seafoam-dark/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-charcoal">
+          Members-Only Mid-Century Apparatus • For Your Consideration Only
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.02] text-charcoal">
+          EE-14 <span class="text-seafoam-dark">Comfort-Tron</span> 3000
+        </h1>
+
+        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-xl">
+          Housed in genuine seafoam enamel with a machined silver 0–10 intensity dial and four female banana plug jacks. Engineered for quiet clubhouse precision, steady dual-channel output, and timeless 1950s poise. Some assembly around the house required — but we won't tell your wife.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#controls"
+            class="rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+          >
+            Test Console
+          </a>
+          <a
+            href="#membership"
+            class="rounded-lg bg-cream hover:bg-cream-dark text-charcoal font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+          >
+            Request Access
+          </a>
+          <a
+            href="./build.html"
+            class="rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+          >
+            Can't buy it? Build it!
+          </a>
+        </div>
+
+        <!-- Photo / Cutaway Mode Toggle -->
+        <div class="pt-2 flex flex-wrap items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-charcoal/75">Showcase View:</span>
+          <div class="inline-flex rounded-lg border-2 border-charcoal bg-cream-dark p-0.5" role="group" aria-label="Hero showcase view">
+            <button
+              id="btnPhotoView"
+              type="button"
+              aria-pressed="true"
+              class="px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider bg-charcoal text-cream transition"
+            >
+              Photo
+            </button>
+            <button
+              id="btnCutawayView"
+              type="button"
+              aria-pressed="false"
+              class="px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-cream transition"
+            >
+              Cutaway
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Framed Showcase Card -->
+      <div class="lg:col-span-6">
+        <div class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
+          <div class="seafoam-panel rounded-xl p-4 sm:p-5 border-2 border-charcoal">
+            <div class="flex items-center justify-between text-cream text-xs font-display uppercase tracking-widest mb-3">
+              <span>Chassis No. EE-14</span>
+              <span id="heroModeLabel" class="rounded bg-charcoal/35 px-2 py-0.5">Studio Cutout (Fully Loaded)</span>
+            </div>
+
+            <!-- Photo Mode Container -->
+            <div
+              id="heroPhotoPanel"
+              class="relative bg-cream rounded-xl border-2 border-charcoal min-h-[280px] sm:min-h-[320px] flex items-center justify-center p-5 overflow-hidden"
+            >
+              <img
+                id="heroImage"
+                src="./Gemini_Generated_Image_3a14d8509602a55b.png"
+                alt="EE-14 Comfort-Tron 3000 seafoam-green unit with silver intensity knob and four silver female banana plugs"
+                class="max-h-[270px] w-auto object-contain drop-shadow-[0_12px_16px_rgba(36,41,38,0.25)]"
+              />
+
+              <!-- Clean Fallback (Strictly shown only via onerror) -->
+              <div
+                id="heroFallback"
+                class="hidden w-full max-w-sm rounded-xl border-2 border-charcoal bg-cream-dark p-5 text-center"
+              >
+                <svg viewBox="0 0 240 130" class="w-full h-auto mx-auto mb-3" aria-hidden="true">
+                  <rect x="20" y="20" width="200" height="92" rx="14" fill="#689689" stroke="#242926" stroke-width="4" />
+                  <circle cx="80" cy="66" r="24" fill="#d1d5db" stroke="#242926" stroke-width="3" />
+                  <line x1="80" y1="44" x2="80" y2="62" stroke="#242926" stroke-width="3" />
+                  <circle cx="150" cy="52" r="9" fill="#e5e7eb" stroke="#242926" stroke-width="2.5" />
+                  <circle cx="186" cy="52" r="9" fill="#e5e7eb" stroke="#242926" stroke-width="2.5" />
+                  <circle cx="150" cy="82" r="9" fill="#e5e7eb" stroke="#242926" stroke-width="2.5" />
+                  <circle cx="186" cy="82" r="9" fill="#e5e7eb" stroke="#242926" stroke-width="2.5" />
                 </svg>
+                <p class="font-display font-bold uppercase text-sm tracking-wider text-charcoal">
+                  Local PNG Not Yet Linked
+                </p>
+                <p class="text-xs text-charcoal/75 mt-1">
+                  Save the cutout as <code class="font-mono bg-cream px-1.5 py-0.5 rounded border border-charcoal/30">ee14-comfort-tron.png</code> beside <code class="font-mono">index.html</code>.
+                </p>
+              </div>
             </div>
 
-            <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-copper-400 mb-3">
-                Coming Soon — Current Affairs
+            <!-- Cutaway Mode Container (Strictly hidden unless toggled) -->
+            <div
+              id="heroCutawayPanel"
+              class="hidden bg-cream rounded-xl border-2 border-charcoal min-h-[280px] sm:min-h-[320px] p-5 flex flex-col justify-between"
+            >
+              <div class="flex items-center justify-between border-b border-charcoal/20 pb-2 mb-3">
+                <span class="font-display text-xs font-bold uppercase tracking-widest text-charcoal">
+                  Internal Routing Schematic
+                </span>
+                <span class="text-[11px] font-semibold text-seafoam-dark">Dual-Channel Bus</span>
+              </div>
+              <svg viewBox="0 0 420 175" class="w-full h-auto rounded-lg border-2 border-charcoal/30 bg-cream-dark" aria-label="Cutaway diagram">
+                <rect x="16" y="16" width="388" height="143" rx="12" fill="#689689" stroke="#242926" stroke-width="3" />
+                <rect x="36" y="36" width="164" height="103" rx="8" fill="#F4ECD8" stroke="#242926" stroke-width="2" stroke-dasharray="6 4" />
+                <text x="118" y="60" text-anchor="middle" font-family="Oswald, sans-serif" font-size="13" fill="#242926">INTENSITY POT (0–10)</text>
+                <circle cx="118" cy="102" r="24" fill="#e5e7eb" stroke="#242926" stroke-width="2.5" />
+                <text id="cutawayReadout" x="118" y="107" text-anchor="middle" font-family="Oswald, sans-serif" font-size="15" font-weight="700" fill="#D94E34">4</text>
+
+                <line x1="200" y1="88" x2="228" y2="88" stroke="#242926" stroke-width="3" />
+
+                <rect x="228" y="36" width="156" height="103" rx="8" fill="#EFE5CE" stroke="#242926" stroke-width="2" />
+                <text x="306" y="60" text-anchor="middle" font-family="Oswald, sans-serif" font-size="13" fill="#242926">4× BANANA MATRIX</text>
+                <circle cx="272" cy="86" r="11" fill="#f3f4f6" stroke="#242926" stroke-width="2" />
+                <text x="272" y="89" text-anchor="middle" font-size="9" font-weight="700">L+</text>
+                <circle cx="340" cy="86" r="11" fill="#f3f4f6" stroke="#242926" stroke-width="2" />
+                <text x="340" y="89" text-anchor="middle" font-size="9" font-weight="700">L-</text>
+                <circle cx="272" cy="118" r="11" fill="#f3f4f6" stroke="#242926" stroke-width="2" />
+                <text x="272" y="121" text-anchor="middle" font-size="9" font-weight="700">R+</text>
+                <circle cx="340" cy="118" r="11" fill="#f3f4f6" stroke="#242926" stroke-width="2" />
+                <text x="340" y="121" text-anchor="middle" font-size="9" font-weight="700">R-</text>
+              </svg>
+              <p class="text-xs text-charcoal/80 mt-3">
+                Isolated silver brass bushings feed L/R pairs with zero cross-talk across calibrated resistance steps.
+              </p>
+            </div>
+
+            <div class="mt-3 flex items-center justify-between text-cream text-xs font-semibold">
+              <span>Dial: <strong id="heroDialSummary" class="font-display text-sm tracking-wide">4 / 10</strong></span>
+              <span>Sockets Ready: <strong id="heroSocketSummary" class="font-display text-sm tracking-wide">2 / 4</strong></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Interactive Controls & Telemetry Strip -->
+    <section id="controls" class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
+      <div class="bg-cream rounded-xl border-2 border-charcoal p-5 sm:p-7">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b-2 border-charcoal/15">
+          <div>
+            <h2 class="font-display text-2xl font-bold uppercase tracking-wide text-charcoal">
+              Controls &amp; Telemetry Console
+            </h2>
+            <p class="text-sm text-charcoal/75">
+              Rotate the intensity knob (or drag/use the slider) and toggle the four female banana plug sockets. Start slow — we all know how sensitive gentlemen can be.
             </p>
-            <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-tight">
-                Currently <span class="text-transparent bg-clip-text bg-gradient-to-r from-copper-300 via-copper-400 to-amber-500">Winding Up…</span>
-            </h1>
-            <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed mb-8">
-                A quiet little corner for people who appreciate the finer points of an <span class="text-slate-200 font-medium">EE14 ferrite core</span>.  
-                We’re putting the finishing turns on something useful — stay tuned.
-            </p>
+          </div>
+          <span id="statusPill" class="rounded-full border-2 border-charcoal bg-seafoam/25 px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-charcoal">
+            Nominal Output
+          </span>
+        </div>
 
-            <!-- Interactive Waitlist Form & Dev Progress -->
-            <div class="w-full max-w-md mx-auto">
-                <form id="notifyForm" class="flex flex-col sm:flex-row gap-3" novalidate>
-                    <label for="emailInput" class="sr-only">Email address</label>
-                    <input 
-                        type="email" 
-                        id="emailInput" 
-                        placeholder="your@email.com" 
-                        required
-                        class="flex-grow px-4 py-3 rounded-xl bg-slate-900/90 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm font-mono focus:outline-none focus:border-copper-400 focus:ring-2 focus:ring-copper-500/20 transition-all"
-                    >
-                    <button 
-                        type="submit" 
-                        class="px-6 py-3 rounded-xl bg-gradient-to-r from-copper-500 to-copper-600 hover:from-copper-400 hover:to-copper-500 text-slate-950 font-semibold text-sm shadow-lg shadow-copper-500/20 active:scale-[0.98] transition-all whitespace-nowrap cursor-pointer"
-                    >
-                        Notify Me
-                    </button>
-                </form>
-
-                <!-- Feedback Message Area -->
-                <div id="formFeedback" class="hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-mono text-left border transition-all"></div>
-
-                <!-- Development Status Progress Bar -->
-                <div class="mt-8 text-left bg-slate-900/60 border border-slate-800/80 rounded-xl p-4">
-                    <div class="flex items-center justify-between text-xs font-mono mb-2">
-                        <span class="text-slate-400">Build Progress</span>
-                        <span class="text-copper-300">60% <span class="text-slate-500">— Core is warm</span></span>
-                    </div>
-                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                        <div class="h-full w-3/5 bg-gradient-to-r from-copper-600 via-copper-400 to-amber-300 rounded-full"></div>
-                    </div>
-                </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          <!-- Rotatable 0-10 Intensity Knob -->
+          <div class="flex flex-col items-center bg-cream-dark rounded-xl border-2 border-charcoal/25 p-5">
+            <span class="font-display text-xs font-bold uppercase tracking-widest text-charcoal/80 mb-3">
+              Intensity Knob (0–10)
+            </span>
+            <button
+              id="knobButton"
+              type="button"
+              aria-label="Rotate intensity knob"
+              class="dial-knob relative w-28 h-28 rounded-full border-4 border-charcoal flex items-center justify-center cursor-pointer focus:outline-none focus:ring-4 focus:ring-seafoam"
+            >
+              <span class="w-2.5 h-10 bg-charcoal rounded-full -translate-y-7"></span>
+            </button>
+            <div class="mt-4 w-full max-w-[210px]">
+              <div class="flex justify-between text-[11px] font-bold text-charcoal/75 mb-1">
+                <span>0</span>
+                <span id="intensityReadout" class="font-display text-base text-retrored">Level 4</span>
+                <span>10</span>
+              </div>
+              <input
+                id="intensityRange"
+                type="range"
+                min="0"
+                max="10"
+                step="1"
+                value="4"
+                class="w-full accent-[#D94E34] cursor-pointer"
+              />
             </div>
-        </section>
+          </div>
 
-        <!-- Feature Preview Section -->
-        <section class="w-full mt-16 md:mt-24">
-            <div class="flex items-center justify-between mb-6 px-1">
-                <h2 class="text-sm font-mono uppercase tracking-wider text-slate-400">
-                    // What’s on the way
-                </h2>
-                <span class="text-xs font-mono text-slate-500 hidden sm:inline">EE14 · Quiet & Careful</span>
+          <!-- 4 Toggleable Female Banana Plug Sockets -->
+          <div class="flex flex-col bg-cream-dark rounded-xl border-2 border-charcoal/25 p-5">
+            <span class="font-display text-xs font-bold uppercase tracking-widest text-charcoal/80 mb-3 text-center">
+              Female Banana Plugs (4mm)
+            </span>
+            <div class="grid grid-cols-2 gap-3" id="socketGrid">
+              <button type="button" data-socket="L+" aria-pressed="true" class="socket-btn is-on rounded-xl border-2 border-charcoal bg-seafoam text-cream p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition">
+                <span class="w-7 h-7 rounded-full border-2 border-charcoal bg-slate-200 flex items-center justify-center">
+                  <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                </span>
+                <span class="font-display text-sm font-bold tracking-wider">L (+)</span>
+              </button>
+              <button type="button" data-socket="L-" aria-pressed="true" class="socket-btn is-on rounded-xl border-2 border-charcoal bg-seafoam text-cream p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition">
+                <span class="w-7 h-7 rounded-full border-2 border-charcoal bg-slate-200 flex items-center justify-center">
+                  <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                </span>
+                <span class="font-display text-sm font-bold tracking-wider">L (-)</span>
+              </button>
+              <button type="button" data-socket="R+" aria-pressed="false" class="socket-btn rounded-xl border-2 border-charcoal bg-cream text-charcoal p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition">
+                <span class="w-7 h-7 rounded-full border-2 border-charcoal bg-slate-200 flex items-center justify-center">
+                  <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                </span>
+                <span class="font-display text-sm font-bold tracking-wider">R (+)</span>
+              </button>
+              <button type="button" data-socket="R-" aria-pressed="false" class="socket-btn rounded-xl border-2 border-charcoal bg-cream text-charcoal p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition">
+                <span class="w-7 h-7 rounded-full border-2 border-charcoal bg-slate-200 flex items-center justify-center">
+                  <span class="w-2.5 h-2.5 rounded-full bg-charcoal"></span>
+                </span>
+                <span class="font-display text-sm font-bold tracking-wider">R (-)</span>
+              </button>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Card 1 -->
-                <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <rect x="3" y="3" width="18" height="18" rx="2"/>
-                                <path d="M9 3v18"/>
-                                <path d="M15 3v18"/>
-                                <path d="M3 9h6"/>
-                                <path d="M15 9h6"/>
-                                <path d="M3 15h6"/>
-                                <path d="M15 15h6"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Core Geometry</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Handy reference for the EE14 shape — dimensions, window area, and how the core likes to behave when things get interesting.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Ae</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Aw</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">le</span>
-                    </div>
-                </article>
+    <!-- 4. Feature Cards -->
+    <section id="features" class="space-y-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+        Why Members Prefer the EE-14 (And Never Want to Put It Down)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">01 / Enamel</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Seafoam Steel Shell</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Baked-on 1950s mint-seafoam coating resists scuffs, fingerprints, and parlor wear. A hard exterior for a hard day's work — the members insist.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">02 / Hardware</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Machined Banana Jacks</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Four knurled silver female 4mm sockets accept standard leads with firm mechanical grip. Ladies love a firm connection — ask anyone at the clubhouse.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">03 / Calibration</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Stepped 0–10 Control</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Tactile detents prevent accidental jumps and provide clear, repeatable settings. Go from 0 to 10 — or as the members say, from limp to legendary.
+          </p>
+        </article>
+      </div>
+    </section>
 
-                <!-- Card 2 -->
-                <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M4 7h16"/>
-                                <path d="M4 12h16"/>
-                                <path d="M4 17h16"/>
-                                <circle cx="8" cy="7" r="2" fill="#090e17"/>
-                                <circle cx="16" cy="12" r="2" fill="#090e17"/>
-                                <circle cx="11" cy="17" r="2" fill="#090e17"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Winding Notes</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Gentle guidance on turns, wire choices, and how much copper you can sensibly fit without overdoing it.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Turns</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">AWG</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Fill</span>
-                    </div>
-                </article>
+    <!-- 5. Technical Specifications Table -->
+    <section id="specs" class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+      <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+          Technical Specifications
+        </h2>
+        <span class="text-xs font-mono text-cream/90">DOC-EE14-1956</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <tbody class="divide-y divide-charcoal/15">
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal w-1/3">Model Designation</th>
+              <td class="py-3 px-5 text-charcoal/85">EE-14 Comfort-Tron 3000</td>
+            </tr>
+            <tr class="bg-cream-dark/60">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Output Terminals</th>
+              <td class="py-3 px-5 text-charcoal/85">4× Silver Female Banana Plugs (L+, L-, R+, R-) — a socket for every mood</td>
+            </tr>
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Intensity Range</th>
+              <td class="py-3 px-5 text-charcoal/85">11 Detented Steps (0–7 Nominal, 8–10 "You Might Need a Moment" Zone)</td>
+            </tr>
+            <tr class="bg-cream-dark/60">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Enclosure Finish</th>
+              <td class="py-3 px-5 text-charcoal/85">Seafoam Mint Enamel (#689689) with Brushed Aluminum Knob</td>
+            </tr>
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Eligibility</th>
+              <td class="py-3 px-5 text-charcoal/85">Active Chapter Roster (Members With Above-Average Interest Only)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-                <!-- Card 3 -->
-                <article class="group p-6 rounded-2xl bg-cardbg/80 border border-slate-800/90 hover:border-copper-500/40 transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-700/80 flex items-center justify-center mb-4 text-copper-400 group-hover:scale-105 transition-transform">
-                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M3 12c2.5-6 5.5-6 9 0s6.5 6 9 0"/>
-                                <path d="M3 19h18" stroke-opacity="0.4"/>
-                                <path d="M3 5h18" stroke-opacity="0.4"/>
-                            </svg>
-                        </div>
-                        <h3 class="text-lg font-semibold text-slate-100 mb-2">Comfort Checks</h3>
-                        <p class="text-sm text-slate-400 leading-relaxed">
-                            Quick sanity looks at limits, heat, and keeping things in a happy operating region. Safety first, always.
-                        </p>
-                    </div>
-                    <div class="mt-5 pt-4 border-t border-slate-800/80 flex items-center gap-2 text-xs font-mono text-slate-500">
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Limits</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Heat</span>
-                        <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-copper-300/90">Range</span>
-                    </div>
-                </article>
-            </div>
-        </section>
+    <!-- 6. Clip-Out Membership Form -->
+    <section id="membership" class="coupon-dashed rounded-2xl p-6 sm:p-8 relative">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <div>
+          <span class="text-[11px] font-mono uppercase tracking-widest text-charcoal/70">✂ Clip &amp; Mail Requisition</span>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+            Clip &amp; Mail for Society Access
+          </h2>
+        </div>
+        <div
+          id="approvalStamp"
+          class="stamp-badge border-4 border-retrored text-retrored rounded-lg px-4 py-1.5 font-display font-bold uppercase tracking-widest text-sm sm:text-base bg-cream/90"
+          aria-live="polite"
+        >
+          APPROVED • CHAPTER SEAL
+        </div>
+      </div>
 
-    </main>
+      <form id="accessForm" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
+        <div>
+          <label for="memberName" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1">
+            Fellow / Member Name
+          </label>
+          <input
+            id="memberName"
+            type="text"
+            required
+            placeholder="e.g. Rod, Dick, Johnson, Percy, Buster"
+            class="w-full rounded-lg border-2 border-charcoal bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-seafoam"
+          />
+        </div>
+        <div>
+          <label for="chapterSelect" class="block text-xs font-bold uppercase tracking-wider text-charcoal mb-1">
+            Preferred Channel Preset
+          </label>
+          <select
+            id="chapterSelect"
+            class="w-full rounded-lg border-2 border-charcoal bg-cream px-3.5 py-2.5 text-sm text-charcoal focus:outline-none focus:ring-2 focus:ring-seafoam"
+          >
+            <option value="Dual Stereo (L/R)">Dual Stereo (Both Sides, Obviously)</option>
+            <option value="Left Parlor Only">Left Parlor Only (For the Left Handed)</option>
+            <option value="Right Study Only">Right Study Only (Right Side of the Story)</option>
+          </select>
+        </div>
+        <button
+          type="submit"
+          class="rounded-lg bg-seafoam-dark hover:bg-charcoal text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] transition"
+        >
+          Stamp Requisition
+        </button>
+      </form>
+      <p id="formMessage" class="text-xs font-semibold text-charcoal/80 mt-3 min-h-[1rem]"></p>
+    </section>
+  </main>
 
-    <!-- Footer -->
-    <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p class="font-mono">
-            &copy; <span id="year">2026</span> EE14 Estim
-        </p>
-        <p class="text-center sm:text-right">
-            Built for careful exploration. No flux given.
-        </p>
-    </footer>
+  <footer class="border-t-2 border-charcoal bg-cream-dark py-6 px-4 text-center text-xs text-charcoal/75 space-y-1">
+    <p>
+      The Gentlemen's Relief Society • EE-14 Comfort-Tron 3000 Retro Showcase • Satisfaction Guaranteed or Your Banana Plug Back
+    </p>
+    <p>
+      <a href="./build.html" class="inline-block rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-6 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition">
+        Can't buy it? Build it!
+      </a>
+    </p>
+  </footer>
 
-    <!-- Minimal Inline JavaScript -->
-    <script>
-        // Set current year dynamically
-        document.getElementById('year').textContent = new Date().getFullYear();
-
-        // Handle client-side waitlist form submission
-        const form = document.getElementById('notifyForm');
-        const emailInput = document.getElementById('emailInput');
-        const feedback = document.getElementById('formFeedback');
-
-        form.addEventListener('submit', function (event) {
-            event.preventDefault();
-            const email = emailInput.value.trim();
-
-            // Basic email validation
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                feedback.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-mono text-left border bg-red-950/50 border-red-800/70 text-red-300';
-                feedback.textContent = '> Please enter a valid email address.';
-                return;
-            }
-
-            // Show friendly confirmation state
-            feedback.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-mono text-left border bg-emerald-950/50 border-emerald-800/70 text-emerald-300';
-            feedback.textContent = `> You're on the list. We'll ping ${email} when the coils are ready.`;
-
-            // Clear input field
-            emailInput.value = '';
+  <script>
+    (function () {
+      // Hero image fallback (never leaves a broken image icon)
+      const heroImage = document.getElementById('heroImage');
+      const heroFallback = document.getElementById('heroFallback');
+      if (heroImage && heroFallback) {
+        heroImage.addEventListener('error', () => {
+          heroImage.classList.add('hidden');
+          heroFallback.classList.remove('hidden');
         });
-    </script>
+      }
+
+      // Photo / Cutaway toggle (strictly mutual exclusion)
+      const btnPhotoView = document.getElementById('btnPhotoView');
+      const btnCutawayView = document.getElementById('btnCutawayView');
+      const heroPhotoPanel = document.getElementById('heroPhotoPanel');
+      const heroCutawayPanel = document.getElementById('heroCutawayPanel');
+      const heroModeLabel = document.getElementById('heroModeLabel');
+
+      function setHeroMode(mode) {
+        const isCutaway = mode === 'cutaway';
+        heroPhotoPanel.classList.toggle('hidden', isCutaway);
+        heroCutawayPanel.classList.toggle('hidden', !isCutaway);
+        heroModeLabel.textContent = isCutaway ? 'Cutaway Schematic' : 'Studio Cutout';
+
+        btnPhotoView.setAttribute('aria-pressed', String(!isCutaway));
+        btnCutawayView.setAttribute('aria-pressed', String(isCutaway));
+
+        btnPhotoView.className = isCutaway
+          ? 'px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-cream transition'
+          : 'px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider bg-charcoal text-cream transition';
+        btnCutawayView.className = isCutaway
+          ? 'px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider bg-charcoal text-cream transition'
+          : 'px-3.5 py-1.5 rounded-md font-display text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-cream transition';
+      }
+
+      btnPhotoView.addEventListener('click', () => setHeroMode('photo'));
+      btnCutawayView.addEventListener('click', () => setHeroMode('cutaway'));
+
+      // Console controls state
+      let level = 4;
+      const activeSockets = new Set(['L+', 'L-']);
+
+      const knobButton = document.getElementById('knobButton');
+      const intensityRange = document.getElementById('intensityRange');
+      const intensityReadout = document.getElementById('intensityReadout');
+      const statusPill = document.getElementById('statusPill');
+      const heroDialSummary = document.getElementById('heroDialSummary');
+      const heroSocketSummary = document.getElementById('heroSocketSummary');
+      const cutawayReadout = document.getElementById('cutawayReadout');
+      const socketButtons = Array.from(document.querySelectorAll('.socket-btn'));
+
+      function renderConsole() {
+        intensityRange.value = String(level);
+        intensityReadout.textContent = `Level ${level}`;
+        heroDialSummary.textContent = `${level} / 10`;
+        cutawayReadout.textContent = String(level);
+
+        const rotation = -135 + (level / 10) * 270;
+        knobButton.style.transform = `rotate(${rotation}deg)`;
+
+        const activeCount = activeSockets.size;
+        heroSocketSummary.textContent = `${activeCount} / 4`;
+
+        if (activeCount === 0 || level === 0) {
+          statusPill.textContent = 'Standby (Tentatively)';
+        } else if (level === 10) {
+          statusPill.textContent = 'Maximum Stimulation Achieved';
+        } else if (level >= 8) {
+          statusPill.textContent = 'High Output (8–10) — Hold On Tight';
+        } else {
+          statusPill.textContent = 'Nominal Output (Big & Small)';
+        }
+
+        socketButtons.forEach((btn) => {
+          const id = btn.dataset.socket;
+          const isOn = activeSockets.has(id);
+          btn.setAttribute('aria-pressed', String(isOn));
+          btn.className = isOn
+            ? 'socket-btn is-on rounded-xl border-2 border-charcoal bg-seafoam text-cream p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition'
+            : 'socket-btn rounded-xl border-2 border-charcoal bg-cream text-charcoal p-3 flex flex-col items-center gap-1.5 shadow-[0_3px_0_#242926] transition';
+        });
+      }
+
+      knobButton.addEventListener('click', () => {
+        level = (level + 1) % 11;
+        renderConsole();
+      });
+
+      intensityRange.addEventListener('input', (e) => {
+        level = Number(e.target.value);
+        renderConsole();
+      });
+
+      socketButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.socket;
+          if (activeSockets.has(id)) {
+            activeSockets.delete(id);
+          } else {
+            activeSockets.add(id);
+          }
+          renderConsole();
+        });
+      });
+
+      // Clip-out membership form
+      const accessForm = document.getElementById('accessForm');
+      const memberName = document.getElementById('memberName');
+      const chapterSelect = document.getElementById('chapterSelect');
+      const approvalStamp = document.getElementById('approvalStamp');
+      const formMessage = document.getElementById('formMessage');
+
+      accessForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = memberName.value.trim();
+        if (!name) return;
+        approvalStamp.classList.add('is-stamped');
+        formMessage.textContent = `Requisition logged for ${name} (${chapterSelect.value}). We'll have it standing ready by Thursday.`;
+      });
+
+      renderConsole();
+    })();
+  </script>
 </body>
 </html>

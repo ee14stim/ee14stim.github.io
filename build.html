@@ -1,0 +1,297 @@
+`<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build It Yourself — The Gentlemen's EE-14 Workshop</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            seafoam: {
+              DEFAULT: '#689689',
+              bright: '#76B5A0',
+              dark: '#4D7368'
+            },
+            cream: {
+              DEFAULT: '#F4ECD8',
+              dark: '#EFE5CE'
+            },
+            retrored: '#D94E34',
+            charcoal: '#242926'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Oswald', 'Impact', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #EFE5CE;
+      color: #242926;
+      background-image:
+        radial-gradient(rgba(36, 41, 38, 0.055) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(104, 150, 137, 0.08) 0.75px, #F4ECD8 0.75px);
+      background-size: 18px 18px;
+      background-position: 0 0, 9px 9px;
+      overflow-x: hidden;
+    }
+
+    .chrome-trim {
+      background: linear-gradient(135deg, #f3f5f6 0%, #aeb7bd 26%, #ffffff 50%, #8c969d 76%, #dce2e6 100%);
+      box-shadow: 0 6px 18px rgba(36, 41, 38, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .seafoam-panel {
+      background: linear-gradient(160deg, #76B5A0 0%, #689689 58%, #547d72 100%);
+    }
+
+    .coupon-dashed {
+      border: 2.5px dashed #242926;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(104, 150, 137, 0.05),
+        rgba(104, 150, 137, 0.05) 12px,
+        transparent 12px,
+        transparent 24px
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-seafoam selection:text-cream">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 chrome-trim border-b-2 border-charcoal">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="./index2.html" class="flex items-center gap-2.5 min-w-0">
+        <svg viewBox="0 0 64 28" class="w-12 h-6 shrink-0 text-charcoal" aria-hidden="true">
+          <path fill="currentColor" d="M2 14 L22 7 L19 13 L27 12 L25 16 L17 17 L20 21 Z" />
+          <path fill="currentColor" d="M62 14 L42 7 L45 13 L37 12 L39 16 L47 17 L44 21 Z" />
+          <circle cx="32" cy="14" r="6" fill="#689689" stroke="currentColor" stroke-width="2" />
+        </svg>
+        <div class="truncate">
+          <span class="font-display font-bold uppercase tracking-wider text-sm sm:text-base text-charcoal block leading-none">
+            The Gentlemen's Workshop
+          </span>
+          <span class="text-[11px] font-medium text-charcoal/75 tracking-wide">
+            EE-14 Do-It-Yourself Division
+          </span>
+        </div>
+      </a>
+    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-charcoal">
+        <a href="#parts" class="hover:text-retrored transition-colors">Parts</a>
+        <a href="#steps" class="hover:text-retrored transition-colors">Steps</a>
+        <a href="#warnings" class="hover:text-retrored transition-colors">Warnings</a>
+      </nav>
+      <a
+        href="./index2.html"
+        class="inline-flex items-center gap-1.5 rounded-full bg-cream border-2 border-charcoal px-3 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-charcoal shadow-sm hover:bg-cream-dark transition"
+      >
+        ← Back to Showroom
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+    <!-- Hero -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 rounded-md bg-retrored/15 border border-retrored/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-charcoal">
+          Prefer a Project? We Respect a Man With His Own Tools
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight leading-[1.02] text-charcoal">
+          Build Your Own <span class="text-seafoam-dark">EE-14</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-xl">
+          Don't want to buy it? Don't buy it. Build one for your members instead. With a soldering iron, a
+          steady hand, and a spare afternoon, you too can assemble a genuine seafoam stimulation console
+          for less than the price of the factory model. Your members will think you're an engineer.
+          You will be an engineer.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#steps"
+            class="rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+          >
+            Start Building
+          </a>
+          <a
+            href="./index2.html"
+            class="rounded-lg bg-cream hover:bg-cream-dark text-charcoal font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+          >
+            Actually, Just Show Me the Real One
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
+          <div class="seafoam-panel rounded-xl p-5 border-2 border-charcoal">
+            <div class="flex items-center justify-between text-cream text-xs font-display uppercase tracking-widest mb-3">
+              <span>Project No. EE-14-DIY</span>
+              <span class="rounded bg-charcoal/35 px-2 py-0.5">Weekend Job</span>
+            </div>
+            <div class="bg-cream rounded-xl border-2 border-charcoal p-5 text-center">
+              <p class="font-display font-bold uppercase text-lg tracking-wider text-charcoal">
+                Estimated Build Time
+              </p>
+              <p class="font-display text-5xl font-bold text-retrored mt-2">4–6 hrs</p>
+              <p class="text-xs text-charcoal/75 mt-3 leading-relaxed">
+                Plus one (1) trip to the hardware store, where you will absolutely buy things
+                you don't need. This is normal. This is manhood.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parts List -->
+    <section id="parts" class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+      <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
+        <h2 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+          Parts Requisition List
+        </h2>
+        <span class="text-xs font-mono text-cream/90">DOC-EE14-BLD</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <tbody class="divide-y divide-charcoal/15">
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal w-1/3">Enclosure</th>
+              <td class="py-3 px-5 text-charcoal/85">Metal project box (seafoam enamel spray paint, two coats — one for the box, one for your confidence)</td>
+            </tr>
+            <tr class="bg-cream-dark/60">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Intensity Control</th>
+              <td class="py-3 px-5 text-charcoal/85">1× 10-step rotary potentiometer with knob (0–10 detented, if the members are sensitive types)</td>
+            </tr>
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Output Terminals</th>
+              <td class="py-3 px-5 text-charcoal/85">4× 4mm female banana jacks (L+, L-, R+, R-) — buy six, you'll lose two. You always lose two.</td>
+            </tr>
+            <tr class="bg-cream-dark/60">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Power Section</th>
+              <td class="py-3 px-5 text-charcoal/85">Isolated low-voltage DC supply with on/off rocker switch (keep it low voltage, gentlemen — we're stimulating, not staging a firework)</td>
+            </tr>
+            <tr class="bg-cream">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Wiring &amp; Fittings</th>
+              <td class="py-3 px-5 text-charcoal/85">Shielded dual-channel wire, grommets, terminal blocks, solder, flux, and a decent soldering iron</td>
+            </tr>
+            <tr class="bg-cream-dark/60">
+              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Finishing</th>
+              <td class="py-3 px-5 text-charcoal/85">Cream decals, brushed-aluminum-look knob insert, and one (1) printed "APPROVED • CHAPTER SEAL" sticker</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Build Steps -->
+    <section id="steps" class="space-y-4">
+      <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+        Assembly Instructions (Keep Away From Children &amp; Wives)
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 01</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Prep the Enclosure</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Mark and drill holes for the potentiometer, rocker switch, and four banana jacks.
+            Measure twice, drill once — a crooked jack means a crooked conversation at the clubhouse.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 02</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Mount &amp; Label the Jacks</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Seat the four female 4mm sockets and label L+, L-, R+, R- with cream decals.
+            Polarity matters. Nobody has to know why, but everyone will notice if you skip it.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 03</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Wire the Dual-Channel Bus</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Run shielded pairs from the supply through the switch to the pot, then out to the jacks.
+            Keep the L and R channels apart so there's no cross-talk — members are very particular about who talks to whom.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 04</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Test &amp; Calibrate</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Power up and sweep the dial from 0 to 10, confirming each detent clicks cleanly.
+            If it buzzes at 10, tighten something. If it doesn't buzz at 10, you may have bigger problems.
+          </p>
+        </article>
+      </div>
+    </section>
+    <!-- Warnings -->
+    <section id="warnings" class="coupon-dashed rounded-2xl p-6 sm:p-8">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2.5 h-2.5 rounded-full bg-retrored"></span>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+          Clubhouse Safety Notices
+        </h2>
+      </div>
+      <ul class="space-y-3 text-sm text-charcoal/85 max-w-3xl">
+        <li class="flex gap-2.5">
+          <span class="font-display font-bold text-retrored shrink-0">01 —</span>
+          <span>Use an isolated low-voltage supply only. This unit is built for stimulation, not for welding, and definitely not for lighting the garden on fire.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-display font-bold text-retrored shrink-0">02 —</span>
+          <span>Keep the enclosure grounded. A tingling chassis has only ever pleased nobody — least of all the member holding it.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-display font-bold text-retrored shrink-0">03 —</span>
+          <span>Store leads away from curious pets. The dog has opinions. The dog has tasted the rubber tips. We do not speak of it.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-display font-bold text-retrored shrink-0">04 —</span>
+          <span>Never operate above level 7 in mixed company. The members will thank you. Or not. Hard to tell through gritted teeth.</span>
+        </li>
+        <li class="flex gap-2.5">
+          <span class="font-display font-bold text-retrored shrink-0">05 —</span>
+          <span>If the build goes sideways, remember: a gentleman blames the flux.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
+      <div class="bg-cream rounded-xl border-2 border-charcoal p-6 sm:p-8 text-center space-y-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+          Done? Give a Member Something to Appreciate
+        </h2>
+        <p class="text-sm text-charcoal/80 max-w-xl mx-auto">
+          Head back to the showroom to requisition channel presets, stamp a membership slip,
+          and watch the factory model rotate its dial while you admire your handiwork.
+        </p>
+        <a
+          href="./index2.html"
+          class="inline-block rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-6 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
+        >
+          Return to the Showroom
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t-2 border-charcoal bg-cream-dark py-6 px-4 text-center text-xs text-charcoal/75">
+    The Gentlemen's Relief Society • DIY EE-14 Workshop • Measure Twice, Solder Once
+  </footer>
+</body>
+</html>
