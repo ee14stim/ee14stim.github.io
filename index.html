@@ -194,10 +194,6 @@
       <div class="lg:col-span-6">
         <div class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
           <div class="seafoam-panel rounded-xl p-4 sm:p-5 border-2 border-charcoal">
-            <div class="flex items-center justify-between text-cream text-xs font-display uppercase tracking-widest mb-3">
-              <span>Chassis No. EE-14</span>
-              <span id="heroModeLabel" class="rounded bg-charcoal/35 px-2 py-0.5">Studio Cutout (Fully Loaded)</span>
-            </div>
 
             <!-- Photo Mode Container -->
             <div
@@ -270,9 +266,8 @@
               </p>
             </div>
 
-            <div class="mt-3 flex items-center justify-between text-cream text-xs font-semibold">
-              <span>Dial: <strong id="heroDialSummary" class="font-display text-sm tracking-wide">4 / 10</strong></span>
-              <span>Sockets Ready: <strong id="heroSocketSummary" class="font-display text-sm tracking-wide">2 / 4</strong></span>
+            <div class="mt-3 text-center text-cream text-xs font-semibold">
+              Prototype shown. Final build depends on what's in the parts bin.
             </div>
           </div>
         </div>
@@ -513,13 +508,13 @@
       const btnCutawayView = document.getElementById('btnCutawayView');
       const heroPhotoPanel = document.getElementById('heroPhotoPanel');
       const heroCutawayPanel = document.getElementById('heroCutawayPanel');
-      const heroModeLabel = document.getElementById('heroModeLabel');
+
 
       function setHeroMode(mode) {
         const isCutaway = mode === 'cutaway';
         heroPhotoPanel.classList.toggle('hidden', isCutaway);
         heroCutawayPanel.classList.toggle('hidden', !isCutaway);
-        heroModeLabel.textContent = isCutaway ? 'Cutaway Schematic' : 'Studio Cutout';
+
 
         btnPhotoView.setAttribute('aria-pressed', String(!isCutaway));
         btnCutawayView.setAttribute('aria-pressed', String(isCutaway));
@@ -543,22 +538,21 @@
       const intensityRange = document.getElementById('intensityRange');
       const intensityReadout = document.getElementById('intensityReadout');
       const statusPill = document.getElementById('statusPill');
-      const heroDialSummary = document.getElementById('heroDialSummary');
-      const heroSocketSummary = document.getElementById('heroSocketSummary');
+
       const cutawayReadout = document.getElementById('cutawayReadout');
       const socketButtons = Array.from(document.querySelectorAll('.socket-btn'));
 
       function renderConsole() {
         intensityRange.value = String(level);
         intensityReadout.textContent = `Level ${level}`;
-        heroDialSummary.textContent = `${level} / 10`;
+
         cutawayReadout.textContent = String(level);
 
         const rotation = -135 + (level / 10) * 270;
         knobButton.style.transform = `rotate(${rotation}deg)`;
 
         const activeCount = activeSockets.size;
-        heroSocketSummary.textContent = `${activeCount} / 4`;
+
 
         if (activeCount === 0 || level === 0) {
           statusPill.textContent = 'Standby (Tentatively)';
