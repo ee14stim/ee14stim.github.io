@@ -1,9 +1,9 @@
-`<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Build It Yourself — The Gentlemen's EE-14 Workshop</title>
+  <title>The Gentlemen's Workshop — EE-14 Do-It-Yourself Division</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +34,7 @@
     };
   </script>
   <style>
+    /* Subtle 1950s paper grain texture without external assets */
     body {
       background-color: #EFE5CE;
       color: #242926;
@@ -45,6 +46,7 @@
       overflow-x: hidden;
     }
 
+    /* Chrome & enamel surface accents */
     .chrome-trim {
       background: linear-gradient(135deg, #f3f5f6 0%, #aeb7bd 26%, #ffffff 50%, #8c969d 76%, #dce2e6 100%);
       box-shadow: 0 6px 18px rgba(36, 41, 38, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.9);
@@ -54,6 +56,7 @@
       background: linear-gradient(160deg, #76B5A0 0%, #689689 58%, #547d72 100%);
     }
 
+    /* Clip-out coupon border */
     .coupon-dashed {
       border: 2.5px dashed #242926;
       background-image: repeating-linear-gradient(
@@ -67,10 +70,11 @@
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-seafoam selection:text-cream">
-  <!-- Header -->
+  <!-- Sticky Single-Row Chrome-Trimmed Header -->
   <header class="sticky top-0 z-30 chrome-trim border-b-2 border-charcoal">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <a href="./index2.html" class="flex items-center gap-2.5 min-w-0">
+      <a href="./index.html" class="flex items-center gap-2.5 min-w-0">
+        <!-- Inline SVG Winged Emblem -->
         <svg viewBox="0 0 64 28" class="w-12 h-6 shrink-0 text-charcoal" aria-hidden="true">
           <path fill="currentColor" d="M2 14 L22 7 L19 13 L27 12 L25 16 L17 17 L20 21 Z" />
           <path fill="currentColor" d="M62 14 L42 7 L45 13 L37 12 L39 16 L47 17 L44 21 Z" />
@@ -85,25 +89,28 @@
           </span>
         </div>
       </a>
-    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-      <nav class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-charcoal">
-        <a href="#parts" class="hover:text-retrored transition-colors">Parts</a>
-        <a href="#steps" class="hover:text-retrored transition-colors">Steps</a>
-        <a href="#warnings" class="hover:text-retrored transition-colors">Warnings</a>
-      </nav>
-      <a
-        href="./index2.html"
-        class="inline-flex items-center gap-1.5 rounded-full bg-cream border-2 border-charcoal px-3 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-charcoal shadow-sm hover:bg-cream-dark transition"
-      >
-        ← Back to Showroom
-      </a>
-    </div>
-  </div>
-</header>
 
-<main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
-    <!-- Hero -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <nav class="hidden md:flex items-center gap-5 text-xs font-semibold uppercase tracking-wider text-charcoal">
+          <a href="#schematic" class="hover:text-retrored transition-colors">Schematic</a>
+          <a href="#parts" class="hover:text-retrored transition-colors">Parts</a>
+          <a href="#steps" class="hover:text-retrored transition-colors">Steps</a>
+          <a href="#warnings" class="hover:text-retrored transition-colors">Warnings</a>
+        </nav>
+        <a
+          href="./index.html"
+          class="inline-flex items-center gap-1.5 rounded-full bg-cream border-2 border-charcoal px-3 py-1 text-[11px] font-display font-bold uppercase tracking-wider text-charcoal shadow-sm hover:bg-cream-dark transition"
+        >
+          ← Back to Showroom
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-12">
+    <!-- 1. Two-Column Hero Section -->
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Column -->
       <div class="lg:col-span-7 space-y-5">
         <div class="inline-flex items-center gap-2 rounded-md bg-retrored/15 border border-retrored/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-charcoal">
           Prefer a Project? We Respect a Man With His Own Tools
@@ -114,43 +121,49 @@
         </h1>
 
         <p class="text-base sm:text-lg text-charcoal/85 leading-relaxed max-w-xl">
-          Don't want to buy it? Don't buy it. Build one for your members instead. With a soldering iron, a
-          steady hand, and a spare afternoon, you too can assemble a genuine seafoam stimulation console
-          for less than the price of the factory model. Your members will think you're an engineer.
-          You will be an engineer.
+          Choose your bench method: assemble a permanent, soldered perfboard unit for heirloom clubhouse durability, or go fast with a no-solder screw-terminal build using nothing more than a small screwdriver and wire strippers.
         </p>
 
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a
-            href="#steps"
+            href="#schematic"
             class="rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
           >
-            Start Building
+            View Schematic
           </a>
           <a
-            href="./index2.html"
+            href="#parts"
             class="rounded-lg bg-cream hover:bg-cream-dark text-charcoal font-display font-bold uppercase tracking-wider text-sm px-5 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
           >
-            Actually, Just Show Me the Real One
+            Jump to Parts Lists
           </a>
         </div>
       </div>
 
+      <!-- Right Column -->
       <div class="lg:col-span-5">
         <div class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
           <div class="seafoam-panel rounded-xl p-5 border-2 border-charcoal">
             <div class="flex items-center justify-between text-cream text-xs font-display uppercase tracking-widest mb-3">
               <span>Project No. EE-14-DIY</span>
-              <span class="rounded bg-charcoal/35 px-2 py-0.5">Weekend Job</span>
+              <span class="rounded bg-charcoal/35 px-2 py-0.5">Two Build Modes</span>
             </div>
-            <div class="bg-cream rounded-xl border-2 border-charcoal p-5 text-center">
-              <p class="font-display font-bold uppercase text-lg tracking-wider text-charcoal">
+            <div class="bg-cream rounded-xl border-2 border-charcoal p-5 text-center space-y-2">
+              <p class="font-display font-bold uppercase text-sm tracking-wider text-charcoal/80">
                 Estimated Build Time
               </p>
-              <p class="font-display text-5xl font-bold text-retrored mt-2">4–6 hrs</p>
-              <p class="text-xs text-charcoal/75 mt-3 leading-relaxed">
-                Plus one (1) trip to the hardware store, where you will absolutely buy things
-                you don't need. This is normal. This is manhood.
+              <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="rounded-lg bg-cream-dark border border-charcoal/25 p-3">
+                  <p class="font-display text-2xl sm:text-3xl font-bold text-retrored leading-none">4–6 hrs</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal mt-1">Solder</p>
+                </div>
+                <div class="rounded-lg bg-cream-dark border border-charcoal/25 p-3">
+                  <p class="font-display text-2xl sm:text-3xl font-bold text-seafoam-dark leading-none">1–2 hrs</p>
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-charcoal mt-1">No-Solder</p>
+                </div>
+              </div>
+              <p class="text-xs text-charcoal/75 pt-2 leading-relaxed">
+                Plus one (1) trip to the hardware store, where you will absolutely buy things you don't need. This is normal. This is manhood.
               </p>
             </div>
           </div>
@@ -158,87 +171,271 @@
       </div>
     </section>
 
-    <!-- Parts List -->
-    <section id="parts" class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
-      <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
-        <h2 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
-          Parts Requisition List
-        </h2>
-        <span class="text-xs font-mono text-cream/90">DOC-EE14-BLD</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-          <tbody class="divide-y divide-charcoal/15">
-            <tr class="bg-cream">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal w-1/3">Enclosure</th>
-              <td class="py-3 px-5 text-charcoal/85">Metal project box (seafoam enamel spray paint, two coats — one for the box, one for your confidence)</td>
-            </tr>
-            <tr class="bg-cream-dark/60">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Intensity Control</th>
-              <td class="py-3 px-5 text-charcoal/85">1× 10-step rotary potentiometer with knob (0–10 detented, if the members are sensitive types)</td>
-            </tr>
-            <tr class="bg-cream">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Output Terminals</th>
-              <td class="py-3 px-5 text-charcoal/85">4× 4mm female banana jacks (L+, L-, R+, R-) — buy six, you'll lose two. You always lose two.</td>
-            </tr>
-            <tr class="bg-cream-dark/60">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Power Section</th>
-              <td class="py-3 px-5 text-charcoal/85">Isolated low-voltage DC supply with on/off rocker switch (keep it low voltage, gentlemen — we're stimulating, not staging a firework)</td>
-            </tr>
-            <tr class="bg-cream">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Wiring &amp; Fittings</th>
-              <td class="py-3 px-5 text-charcoal/85">Shielded dual-channel wire, grommets, terminal blocks, solder, flux, and a decent soldering iron</td>
-            </tr>
-            <tr class="bg-cream-dark/60">
-              <th class="py-3 px-5 font-display uppercase tracking-wider text-charcoal">Finishing</th>
-              <td class="py-3 px-5 text-charcoal/85">Cream decals, brushed-aluminum-look knob insert, and one (1) printed "APPROVED • CHAPTER SEAL" sticker</td>
-            </tr>
-          </tbody>
-        </table>
+    <!-- 2. Schematic Section -->
+    <section id="schematic" class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
+      <div class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+        <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+            Schematic Diagram — EE-14 Comfort-Tron 3000
+          </h2>
+          <span class="text-xs font-mono text-cream/90">DWG. EE-14-SCHEM-1</span>
+        </div>
+
+        <div class="p-4 sm:p-6 bg-cream-dark/50 space-y-3">
+          <div class="rounded-xl border-2 border-charcoal bg-cream overflow-hidden flex items-center justify-center p-2">
+            <img
+              id="schematicImg"
+              src="./images/the_circuit.jpeg"
+              alt="Retro 1950s schematic diagram for the EE-14 Comfort-Tron 3000"
+              class="w-full h-auto rounded-lg object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('schematicFallback').classList.remove('hidden');"
+            />
+            <!-- Clean fallback shown only if image fails to load -->
+            <div
+              id="schematicFallback"
+              class="hidden w-full py-10 px-6 text-center bg-cream-dark rounded-lg border-2 border-dashed border-charcoal/40"
+            >
+              <p class="font-display font-bold uppercase text-base tracking-wider text-charcoal">
+                Schematic Image Not Found
+              </p>
+              <p class="text-xs text-charcoal/75 mt-1">
+                Schematic source: <code class="font-mono bg-cream px-1.5 py-0.5 rounded border border-charcoal/30">images/the_circuit.jpeg</code>
+              </p>
+            </div>
+          </div>
+
+          <p class="text-xs font-medium text-charcoal/80 text-center">
+            Applies to both the <strong class="text-charcoal">Solder Build (Perfboard)</strong> and the <strong class="text-charcoal">No-Solder Build (Screw Terminal)</strong>.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Build Steps -->
+    <!-- 3. Interactive Build Mode Switcher & Parts Lists -->
+    <section id="parts" class="space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+            Parts Lists &amp; Build Method
+          </h2>
+          <p class="text-sm text-charcoal/75">
+            Switching tabs updates both the illustrated parts list below and the assembly steps underneath.
+          </p>
+        </div>
+
+        <!-- Segmented Toggle matching index.html Hero Photo/Cutaway style -->
+        <div class="inline-flex rounded-lg border-2 border-charcoal bg-cream-dark p-0.5" role="group" aria-label="Build method selector">
+          <button
+            id="btnSolderMode"
+            type="button"
+            aria-pressed="true"
+            class="px-3.5 py-2 rounded-md font-display text-xs font-bold uppercase tracking-wider bg-charcoal text-cream transition"
+          >
+            Solder Build (Perfboard)
+          </button>
+          <button
+            id="btnNoSolderMode"
+            type="button"
+            aria-pressed="false"
+            class="px-3.5 py-2 rounded-md font-display text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-cream transition"
+          >
+            No-Solder Build (Screw Terminal)
+          </button>
+        </div>
+      </div>
+
+      <!-- Panel A: Solder Build -->
+      <div id="panel-solder" class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+        <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+            Solder Assembly Parts List — EE-14-PL-SOLDER
+          </h3>
+          <span class="text-xs font-mono text-cream/90">PERFBOARD METHOD</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-6">
+          <div class="rounded-xl border-2 border-charcoal bg-cream-dark/40 p-2 flex items-center justify-center">
+            <img
+              src="./images/parts-solder.jpg"
+              alt="Illustrated parts list for the EE-14 solder perfboard build"
+              class="w-full h-auto rounded-lg object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('partsSolderFallback').classList.remove('hidden');"
+            />
+            <div
+              id="partsSolderFallback"
+              class="hidden w-full py-10 px-6 text-center bg-cream-dark rounded-lg border-2 border-dashed border-charcoal/40"
+            >
+              <p class="font-display font-bold uppercase text-base tracking-wider text-charcoal">
+                Solder Parts Plate Not Found
+              </p>
+              <p class="text-xs text-charcoal/75 mt-1">
+                Parts plate source: <code class="font-mono bg-cream px-1.5 py-0.5 rounded border border-charcoal/30">images/parts-solder.jpg</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border-2 border-charcoal">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-cream-dark border-b-2 border-charcoal">
+                <tr>
+                  <th class="py-2.5 px-4 font-display uppercase tracking-wider text-charcoal w-1/3">Key Difference</th>
+                  <th class="py-2.5 px-4 font-display uppercase tracking-wider text-charcoal">Solder Build Specification</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-charcoal/15">
+                <tr class="bg-cream">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Interconnect Board</th>
+                  <td class="py-3 px-4 text-charcoal/85">Solder perfboard / copper stripboard (100×50mm) for permanent component mounting</td>
+                </tr>
+                <tr class="bg-cream-dark/50">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Joining Material</th>
+                  <td class="py-3 px-4 text-charcoal/85">Resin-core 60/40 solder spool &amp; stranded hookup wire (25W iron required)</td>
+                </tr>
+                <tr class="bg-cream">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Output Jacks</th>
+                  <td class="py-3 px-4 text-charcoal/85">4× panel-mount 4mm female banana sockets (L+, L-, R+, R-)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B: No-Solder Build (Hidden by default) -->
+      <div id="panel-nosolder" class="hidden bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+        <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+            No-Solder Assembly Parts List — EE-14-PL-NOSOLDER
+          </h3>
+          <span class="text-xs font-mono text-cream/90">SCREW-TERMINAL METHOD</span>
+        </div>
+
+        <div class="p-4 sm:p-6 space-y-6">
+          <div class="rounded-xl border-2 border-charcoal bg-cream-dark/40 p-2 flex items-center justify-center">
+            <img
+              src="./images/parts-nosolder.jpg"
+              alt="Illustrated parts list for the EE-14 no-solder screw-terminal build"
+              class="w-full h-auto rounded-lg object-contain"
+              onerror="this.classList.add('hidden'); document.getElementById('partsNoSolderFallback').classList.remove('hidden');"
+            />
+            <div
+              id="partsNoSolderFallback"
+              class="hidden w-full py-10 px-6 text-center bg-cream-dark rounded-lg border-2 border-dashed border-charcoal/40"
+            >
+              <p class="font-display font-bold uppercase text-base tracking-wider text-charcoal">
+                No-Solder Parts Plate Not Found
+              </p>
+              <p class="text-xs text-charcoal/75 mt-1">
+                Parts plate source: <code class="font-mono bg-cream px-1.5 py-0.5 rounded border border-charcoal/30">images/parts-nosolder.jpg</code>
+              </p>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto rounded-lg border-2 border-charcoal">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead class="bg-cream-dark border-b-2 border-charcoal">
+                <tr>
+                  <th class="py-2.5 px-4 font-display uppercase tracking-wider text-charcoal w-1/3">Key Difference</th>
+                  <th class="py-2.5 px-4 font-display uppercase tracking-wider text-charcoal">No-Solder Build Specification</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-charcoal/15">
+                <tr class="bg-cream">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Interconnect Block</th>
+                  <td class="py-3 px-4 text-charcoal/85">12-way nylon screw terminal barrier strip — no soldering iron needed</td>
+                </tr>
+                <tr class="bg-cream-dark/50">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Output Jacks</th>
+                  <td class="py-3 px-4 text-charcoal/85">2 pairs of dual screw-on binding posts / banana jacks (Red/Blk)</td>
+                </tr>
+                <tr class="bg-cream">
+                  <th class="py-3 px-4 font-semibold text-charcoal">Wiring &amp; Tools</th>
+                  <td class="py-3 px-4 text-charcoal/85">Pre-cut insulated jumper wire set &amp; small flat/Phillips screwdriver</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Assembly Instructions (Synced with Build Mode Tab) -->
     <section id="steps" class="space-y-4">
-      <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
-        Assembly Instructions (Keep Away From Children &amp; Wives)
-      </h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
+          Assembly Instructions (Keep Away From Children &amp; Wives)
+        </h2>
+        <span id="stepsModeBadge" class="rounded-full border-2 border-charcoal bg-seafoam/25 px-3.5 py-1 font-display text-xs font-bold uppercase tracking-wider text-charcoal">
+          Mode: Solder (Perfboard)
+        </span>
+      </div>
+
+      <!-- Solder Steps -->
+      <div id="steps-solder" class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
           <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 01</span>
           <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Prep the Enclosure</h3>
           <p class="text-sm text-charcoal/80 leading-relaxed">
-            Mark and drill holes for the potentiometer, rocker switch, and four banana jacks.
-            Measure twice, drill once — a crooked jack means a crooked conversation at the clubhouse.
+            Mark and drill holes for the ZK-152 volume knob, USB-C power port, and four 4mm banana jacks. Measure twice, drill once — a crooked jack means a crooked conversation at the clubhouse.
           </p>
         </article>
         <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
           <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 02</span>
-          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Mount &amp; Label the Jacks</h3>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Mount the Jacks</h3>
           <p class="text-sm text-charcoal/80 leading-relaxed">
-            Seat the four female 4mm sockets and label L+, L-, R+, R- with cream decals.
-            Polarity matters. Nobody has to know why, but everyone will notice if you skip it.
+            Seat the four panel-mount female 4mm sockets and label L+, L-, R+, R- with cream decals. Polarity matters. Nobody has to know why, but everyone will notice if you skip it.
           </p>
         </article>
         <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
           <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 03</span>
-          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Wire the Dual-Channel Bus</h3>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Populate &amp; Solder Perfboard</h3>
           <p class="text-sm text-charcoal/80 leading-relaxed">
-            Run shielded pairs from the supply through the switch to the pot, then out to the jacks.
-            Keep the L and R channels apart so there's no cross-talk — members are very particular about who talks to whom.
+            Mount and solder the ZK-152 amp, XL6019 boost converter, 2× EE14 (8:1300) transformers, 2× 3.9Ω 5W resistors, and 2× 2µF capacitors onto the copper stripboard following DWG. EE-14-SCHEM-1.
           </p>
         </article>
         <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
           <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 04</span>
           <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Test &amp; Calibrate</h3>
           <p class="text-sm text-charcoal/80 leading-relaxed">
-            Power up and sweep the dial from 0 to 10, confirming each detent clicks cleanly.
-            If it buzzes at 10, tighten something. If it doesn't buzz at 10, you may have bigger problems.
+            Set the XL6019 boost output to 15–19V before connecting the amp. Sweep the dial from 0 to 10 to verify smooth, quiet dual-channel output with zero unintended buzz.
+          </p>
+        </article>
+      </div>
+
+      <!-- No-Solder Steps (Hidden by default) -->
+      <div id="steps-nosolder" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 01</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Prep the Enclosure</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Mark and drill openings for the ZK-152 intensity knob, dual binding-post blocks, and the panel-mount USB-C socket. De-burr the edges so your jumper wires stay pristine.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 02</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Mount Binding Posts &amp; USB-C Port</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Fasten both dual Red/Black binding-post blocks and thread the USB-C power port nut snugly inside the chassis. Label L and R pairs clearly before running any leads.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 03</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Wire via 12-Way Screw Terminal Strip</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Clamp the XL6019, ZK-152 amp, 2× EE14 transformers, 2× 3.9Ω 5W resistors, and 2× 2µF capacitors into the 12-way nylon barrier strip using pre-cut jumper wires per DWG. EE-14-SCHEM-1.
+          </p>
+        </article>
+        <article class="bg-cream rounded-xl border-2 border-charcoal p-6 shadow-[0_5px_0_#689689]">
+          <span class="inline-block font-display text-xs font-bold uppercase tracking-widest text-retrored mb-2">Step 04</span>
+          <h3 class="font-display text-xl font-bold uppercase text-charcoal mb-2">Test &amp; Calibrate</h3>
+          <p class="text-sm text-charcoal/80 leading-relaxed">
+            Give every terminal screw a gentle tug test to confirm a tight bite. Dial the XL6019 boost to 15–19V, then sweep the intensity knob from 0 to 10 on both channels.
           </p>
         </article>
       </div>
     </section>
-    <!-- Warnings -->
+
+    <!-- 5. Clubhouse Safety Notices -->
     <section id="warnings" class="coupon-dashed rounded-2xl p-6 sm:p-8">
       <div class="flex items-center gap-2 mb-4">
         <span class="w-2.5 h-2.5 rounded-full bg-retrored"></span>
@@ -270,18 +467,17 @@
       </ul>
     </section>
 
-    <!-- CTA -->
+    <!-- 6. Bottom CTA Card -->
     <section class="chrome-trim p-2.5 rounded-2xl border-2 border-charcoal">
       <div class="bg-cream rounded-xl border-2 border-charcoal p-6 sm:p-8 text-center space-y-4">
         <h2 class="font-display text-2xl sm:text-3xl font-bold uppercase tracking-wide text-charcoal">
           Done? Give a Member Something to Appreciate
         </h2>
         <p class="text-sm text-charcoal/80 max-w-xl mx-auto">
-          Head back to the showroom to requisition channel presets, stamp a membership slip,
-          and watch the factory model rotate its dial while you admire your handiwork.
+          Head back to the showroom to requisition channel presets, stamp a membership slip, and watch the factory model rotate its dial while you admire your handiwork.
         </p>
         <a
-          href="./index2.html"
+          href="./index.html"
           class="inline-block rounded-lg bg-retrored hover:bg-[#be3f28] text-cream font-display font-bold uppercase tracking-wider text-sm px-6 py-3 border-2 border-charcoal shadow-[0_4px_0_#242926] active:translate-y-0.5 transition"
         >
           Return to the Showroom
@@ -290,8 +486,52 @@
     </section>
   </main>
 
+  <!-- 7. Matching Footer -->
   <footer class="border-t-2 border-charcoal bg-cream-dark py-6 px-4 text-center text-xs text-charcoal/75">
     The Gentlemen's Relief Society • DIY EE-14 Workshop • Measure Twice, Solder Once
   </footer>
+
+  <script>
+    (function () {
+      const btnSolder = document.getElementById('btnSolderMode');
+      const btnNoSolder = document.getElementById('btnNoSolderMode');
+      const panelSolder = document.getElementById('panel-solder');
+      const panelNoSolder = document.getElementById('panel-nosolder');
+      const stepsSolder = document.getElementById('steps-solder');
+      const stepsNoSolder = document.getElementById('steps-nosolder');
+      const stepsModeBadge = document.getElementById('stepsModeBadge');
+
+      const activeBtnClasses =
+        'px-3.5 py-2 rounded-md font-display text-xs font-bold uppercase tracking-wider bg-charcoal text-cream transition';
+      const inactiveBtnClasses =
+        'px-3.5 py-2 rounded-md font-display text-xs font-bold uppercase tracking-wider text-charcoal hover:bg-cream transition';
+
+      function setBuildMode(mode) {
+        const isNoSolder = mode === 'nosolder';
+
+        // Update parts panels
+        panelSolder.classList.toggle('hidden', isNoSolder);
+        panelNoSolder.classList.toggle('hidden', !isNoSolder);
+
+        // Update assembly steps panels
+        stepsSolder.classList.toggle('hidden', isNoSolder);
+        stepsNoSolder.classList.toggle('hidden', !isNoSolder);
+
+        // Update badge
+        stepsModeBadge.textContent = isNoSolder
+          ? 'Mode: No-Solder (Screw Terminal)'
+          : 'Mode: Solder (Perfboard)';
+
+        // Update buttons (mutual exclusion + aria-pressed)
+        btnSolder.setAttribute('aria-pressed', String(!isNoSolder));
+        btnNoSolder.setAttribute('aria-pressed', String(isNoSolder));
+        btnSolder.className = isNoSolder ? inactiveBtnClasses : activeBtnClasses;
+        btnNoSolder.className = isNoSolder ? activeBtnClasses : inactiveBtnClasses;
+      }
+
+      btnSolder.addEventListener('click', () => setBuildMode('solder'));
+      btnNoSolder.addEventListener('click', () => setBuildMode('nosolder'));
+    })();
+  </script>
 </body>
 </html>

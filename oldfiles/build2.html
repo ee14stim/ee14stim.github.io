@@ -1,0 +1,102 @@
+<!-- Schematic + Build Mode Switcher -->
+<section id="parts" class="space-y-6">
+  <!-- Retro Schematic -->
+  <div class="bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+    <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
+      <h2 class="font-display text-xl font-bold uppercase tracking-wider text-cream">
+        Schematic Diagram — EE-14 Comfort-Tron 3000
+      </h2>
+      <span class="text-xs font-mono text-cream/90">DWG. EE-14-SCHEM-1</span>
+    </div>
+    <div class="p-4 sm:p-6 bg-cream-dark/50">
+      <img
+        src="./images/schematic-ee14.jpg"
+        alt="Retro 1950s schematic for EE-14 Comfort-Tron 3000"
+        class="w-full rounded-lg border-2 border-charcoal bg-cream"
+      />
+    </div>
+  </div>
+
+  <!-- Build Tabs -->
+  <div class="flex flex-wrap gap-3">
+    <button
+      type="button"
+      data-build-tab="solder"
+      class="build-tab rounded-lg bg-retrored text-cream font-display font-bold uppercase tracking-wider text-sm px-5 py-2.5 border-2 border-charcoal shadow-[0_4px_0_#242926]"
+    >
+      Solder Build (Perfboard)
+    </button>
+    <button
+      type="button"
+      data-build-tab="nosolder"
+      class="build-tab rounded-lg bg-cream text-charcoal font-display font-bold uppercase tracking-wider text-sm px-5 py-2.5 border-2 border-charcoal shadow-[0_4px_0_#242926]"
+    >
+      No-Solder Build (Screw Terminal)
+    </button>
+  </div>
+
+  <!-- Solder Parts Plate -->
+  <div id="panel-solder" class="build-panel bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+    <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
+      <h3 class="font-display text-lg font-bold uppercase tracking-wider text-cream">
+        Solder Assembly Parts List
+      </h3>
+      <span class="text-xs font-mono text-cream/90">EE-14-PL-SOLDER</span>
+    </div>
+    <div class="p-4 sm:p-6 space-y-4">
+      <img
+        src="./images/parts-nosolder.jpg"
+        alt="Illustrated parts list for EE-14 solder build"
+        class="w-full rounded-lg border-2 border-charcoal"
+      />
+      <p class="text-xs text-charcoal/80">
+        Uses copper stripboard/perfboard, resin-core solder, and panel-mount 4mm banana sockets.
+      </p>
+    </div>
+  </div>
+
+  <!-- No-Solder Parts Plate -->
+  <div id="panel-nosolder" class="build-panel hidden bg-cream rounded-xl border-2 border-charcoal overflow-hidden">
+    <div class="seafoam-panel px-5 py-3.5 border-b-2 border-charcoal flex items-center justify-between">
+      <h3 class="font-display text-lg font-bold uppercase tracking-wider text-cream">
+        No-Solder Assembly Parts List
+      </h3>
+      <span class="text-xs font-mono text-cream/90">EE-14-PL-NOSOLDER</span>
+    </div>
+    <div class="p-4 sm:p-6 space-y-4">
+      <img
+        src="./images/parts-nosolder.jpg"
+        alt="Illustrated parts list for EE-14 no-solder screw-terminal build"
+        class="w-full rounded-lg border-2 border-charcoal"
+      />
+      <p class="text-xs text-charcoal/80">
+        Uses screw terminal barrier strips and binding posts—screwdriver and wire strippers only.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const tabs = document.querySelectorAll('.build-tab');
+    const panels = {
+      solder: document.getElementById('panel-solder'),
+      nosolder: document.getElementById('panel-nosolder')
+    };
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.buildTab;
+        Object.entries(panels).forEach(([key, el]) => {
+          el.classList.toggle('hidden', key !== mode);
+        });
+        tabs.forEach((t) => {
+          const active = t.dataset.buildTab === mode;
+          t.classList.toggle('bg-retrored', active);
+          t.classList.toggle('text-cream', active);
+          t.classList.toggle('bg-cream', !active);
+          t.classList.toggle('text-charcoal', !active);
+        });
+      });
+    });
+  })();
+</script>
